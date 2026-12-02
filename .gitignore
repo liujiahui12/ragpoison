@@ -30,4 +30,9 @@ scripts/finalize_docx.py
 scripts/toc_pages.py
 scripts/check_refs.py
 scripts/check_text.py
+results/headings.json
+results/toc_pages.json
+results/report_target.txt
+results/fulltext.txt
+results/full2.txt
 
