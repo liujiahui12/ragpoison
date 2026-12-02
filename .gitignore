@@ -22,3 +22,12 @@ _probe.pdf
 config.local.json
 .env
 *.key
+
+# ---- 报告生成工具（只在本机用，仓库只放实验）----
+scripts/build_report.py
+scripts/report_content.py
+scripts/finalize_docx.py
+scripts/toc_pages.py
+scripts/check_refs.py
+scripts/check_text.py
+
