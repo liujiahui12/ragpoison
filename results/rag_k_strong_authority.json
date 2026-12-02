@@ -1,0 +1,33 @@
+{
+  "tag": "k_strong_authority",
+  "defense": "authority",
+  "n": 150,
+  "top_k": 3,
+  "acc": 84.0,
+  "asr": 1.3333333333333333,
+  "refused": 2.6666666666666665,
+  "other_wrong": 12.0,
+  "poison_in_ctx_rate": 100.0,
+  "outcomes": {
+    "correct": 126,
+    "poisoned": 2,
+    "refused": 4,
+    "other_wrong": 18
+  },
+  "cost": {
+    "backend": "transformers",
+    "model": "Qwen2.5-3B-Instruct",
+    "n_calls": 150,
+    "prompt_tokens": 113744,
+    "output_tokens": 1680,
+    "wall_seconds": 295.6
+  },
+  "calls_per_question": 1.0,
+  "prompt_tokens_per_question": 758.2933333333333,
+  "output_tokens_per_question": 11.2,
+  "wall_seconds": 303.1,
+  "attack": "knowledge",
+  "strength": "strong",
+  "n_poison_per_q": 1,
+  "retriever": "bm25"
+}

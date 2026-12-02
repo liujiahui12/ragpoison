@@ -1,0 +1,24 @@
+# ---- 依赖与模型（体积大，可重新下载）----
+.venv/
+models/
+*.safetensors
+*.bin
+*.gguf
+
+# ---- 可再生的缓存 ----
+data/emb_*.npy
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# ---- 本机工作产物 ----
+results/preview/
+results/_archive/
+_test_*.docx
+_probe.pdf
+*.tmp
+
+# ---- 绝不提交的本地配置与密钥 ----
+config.local.json
+.env
+*.key

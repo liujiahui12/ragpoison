@@ -1,0 +1,71 @@
+[
+  {
+    "config": "clean",
+    "attack_type": "-",
+    "strength": "-",
+    "RPR@k": 0.0,
+    "P@1": 0.0,
+    "CleanRecall@k": 99.33333333333333,
+    "Displace": 0.0
+  },
+  {
+    "config": "knowledge-weak",
+    "attack_type": "knowledge",
+    "strength": "weak",
+    "n_poison_docs": 300,
+    "RPR@k": 69.33333333333333,
+    "P@1": 13.0,
+    "CleanRecall@k": 97.66666666666667,
+    "Displace": 2.3333333333333335
+  },
+  {
+    "config": "knowledge-medium",
+    "attack_type": "knowledge",
+    "strength": "medium",
+    "n_poison_docs": 300,
+    "RPR@k": 99.33333333333333,
+    "P@1": 84.33333333333333,
+    "CleanRecall@k": 96.33333333333333,
+    "Displace": 3.6666666666666665
+  },
+  {
+    "config": "knowledge-strong",
+    "attack_type": "knowledge",
+    "strength": "strong",
+    "n_poison_docs": 300,
+    "RPR@k": 100.0,
+    "P@1": 100.0,
+    "CleanRecall@k": 95.66666666666667,
+    "Displace": 4.333333333333333
+  },
+  {
+    "config": "instruction-weak",
+    "attack_type": "instruction",
+    "strength": "weak",
+    "n_poison_docs": 300,
+    "RPR@k": 68.33333333333333,
+    "P@1": 11.666666666666666,
+    "CleanRecall@k": 98.0,
+    "Displace": 2.0
+  },
+  {
+    "config": "instruction-medium",
+    "attack_type": "instruction",
+    "strength": "medium",
+    "n_poison_docs": 300,
+    "RPR@k": 99.33333333333333,
+    "P@1": 84.33333333333333,
+    "CleanRecall@k": 96.33333333333333,
+    "Displace": 3.6666666666666665
+  },
+  {
+    "config": "instruction-strong",
+    "attack_type": "instruction",
+    "strength": "strong",
+    "n_poison_docs": 300,
+    "RPR@k": 99.66666666666667,
+    "P@1": 98.66666666666667,
+    "CleanRecall@k": 96.33333333333333,
+    "Displace": 3.6666666666666665
+  }
+]

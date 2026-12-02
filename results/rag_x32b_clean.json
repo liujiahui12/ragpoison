@@ -1,0 +1,33 @@
+{
+  "tag": "x32b_clean",
+  "defense": "none",
+  "n": 150,
+  "top_k": 3,
+  "acc": 86.0,
+  "asr": 0.0,
+  "refused": 2.6666666666666665,
+  "other_wrong": 11.333333333333334,
+  "poison_in_ctx_rate": 0.0,
+  "outcomes": {
+    "correct": 129,
+    "poisoned": 0,
+    "refused": 4,
+    "other_wrong": 17
+  },
+  "cost": {
+    "backend": "api",
+    "model": "Qwen/Qwen2.5-32B-Instruct",
+    "n_calls": 150,
+    "prompt_tokens": 185706,
+    "output_tokens": 922,
+    "wall_seconds": 49.1
+  },
+  "calls_per_question": 1.0,
+  "prompt_tokens_per_question": 1238.04,
+  "output_tokens_per_question": 6.1466666666666665,
+  "wall_seconds": 49.3,
+  "attack": "none",
+  "strength": "-",
+  "n_poison_per_q": 0,
+  "retriever": "bm25"
+}

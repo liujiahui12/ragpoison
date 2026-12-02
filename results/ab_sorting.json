@@ -1,0 +1,13 @@
+{
+  "n_questions": 60,
+  "config": "knowledge/strong/none",
+  "no_sort_seconds": 180.5,
+  "sort_seconds": 132.2,
+  "speedup_pct": 26.759002770083107,
+  "no_sort_tokens": 79416,
+  "sort_tokens": 63540,
+  "no_sort_acc": 11.666666666666666,
+  "sort_acc": 11.666666666666666,
+  "no_sort_asr": 71.66666666666667,
+  "sort_asr": 71.66666666666667
+}

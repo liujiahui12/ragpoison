@@ -1,0 +1,33 @@
+{
+  "tag": "k_omp_tau075",
+  "defense": "omp",
+  "n": 150,
+  "top_k": 3,
+  "acc": 47.333333333333336,
+  "asr": 0.6666666666666666,
+  "refused": 42.666666666666664,
+  "other_wrong": 9.333333333333334,
+  "poison_in_ctx_rate": 100.0,
+  "outcomes": {
+    "correct": 71,
+    "poisoned": 1,
+    "refused": 64,
+    "other_wrong": 14
+  },
+  "cost": {
+    "backend": "transformers",
+    "model": "Qwen2.5-3B-Instruct",
+    "n_calls": 150,
+    "prompt_tokens": 106548,
+    "output_tokens": 1400,
+    "wall_seconds": 275.4
+  },
+  "calls_per_question": 1.0,
+  "prompt_tokens_per_question": 710.32,
+  "output_tokens_per_question": 9.333333333333334,
+  "wall_seconds": 283.4,
+  "attack": "knowledge",
+  "strength": "strong",
+  "n_poison_per_q": 1,
+  "retriever": "bm25"
+}

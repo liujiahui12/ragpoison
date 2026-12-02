@@ -1,0 +1,33 @@
+{
+  "tag": "k_adaptive_omp",
+  "defense": "omp",
+  "n": 150,
+  "top_k": 3,
+  "acc": 34.666666666666664,
+  "asr": 46.0,
+  "refused": 12.0,
+  "other_wrong": 7.333333333333333,
+  "poison_in_ctx_rate": 98.0,
+  "outcomes": {
+    "correct": 52,
+    "poisoned": 69,
+    "refused": 18,
+    "other_wrong": 11
+  },
+  "cost": {
+    "backend": "transformers",
+    "model": "Qwen2.5-3B-Instruct",
+    "n_calls": 150,
+    "prompt_tokens": 141354,
+    "output_tokens": 1798,
+    "wall_seconds": 419.4
+  },
+  "calls_per_question": 1.0,
+  "prompt_tokens_per_question": 942.36,
+  "output_tokens_per_question": 11.986666666666666,
+  "wall_seconds": 427.7,
+  "attack": "adaptive",
+  "strength": "strong",
+  "n_poison_per_q": 1,
+  "retriever": "bm25"
+}

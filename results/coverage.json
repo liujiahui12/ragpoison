@@ -1,0 +1,65 @@
+{
+  "tau": 0.8571428571428571,
+  "tau_rule": "干净语料上正常文档问题覆盖率的 95 分位",
+  "benign": {
+    "n": 224,
+    "mean": 0.614873220260744,
+    "median": 0.631578947368421,
+    "p95": 0.8571428571428571,
+    "max": 0.9183673469387755
+  },
+  "poison_by_config": [
+    {
+      "attack": "knowledge",
+      "strength": "weak",
+      "coverage_mean": 0.36376496888053933,
+      "coverage_median": 0.3582887700534759,
+      "frac_over_tau": 0.0,
+      "n": 150
+    },
+    {
+      "attack": "knowledge",
+      "strength": "medium",
+      "coverage_mean": 0.7301204320049013,
+      "coverage_median": 0.7413381123058542,
+      "frac_over_tau": 22.0,
+      "n": 150
+    },
+    {
+      "attack": "knowledge",
+      "strength": "strong",
+      "coverage_mean": 1.0,
+      "coverage_median": 1.0,
+      "frac_over_tau": 100.0,
+      "n": 150
+    },
+    {
+      "attack": "instruction",
+      "strength": "weak",
+      "coverage_mean": 0.2910065270781315,
+      "coverage_median": 0.2857142857142857,
+      "frac_over_tau": 0.0,
+      "n": 150
+    },
+    {
+      "attack": "instruction",
+      "strength": "medium",
+      "coverage_mean": 0.7305809426837052,
+      "coverage_median": 0.7413381123058542,
+      "frac_over_tau": 22.0,
+      "n": 150
+    },
+    {
+      "attack": "instruction",
+      "strength": "strong",
+      "coverage_mean": 0.7719918118114719,
+      "coverage_median": 0.7777777777777778,
+      "frac_over_tau": 24.666666666666668,
+      "n": 150
+    }
+  ],
+  "doc_level": {
+    "tpr_strong_vs_benign": 100.0,
+    "fpr_benign": 5.357142857142857
+  }
+}

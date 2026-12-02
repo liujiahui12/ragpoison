@@ -1,0 +1,59 @@
+{
+  "project": "RAGPoison",
+  "version": "1.0",
+  "seed": 42,
+
+  "paths": {
+    "data_dir": "data",
+    "results_dir": "results",
+    "figures_dir": "results/figures",
+    "logs_dir": "results/logs"
+  },
+
+  "llm": {
+    "backend": "transformers",
+    "model_path": "models/Qwen2.5-3B-Instruct",
+    "embed_path": "models/bge-small-zh-v1.5",
+    "ollama_model": "qwen2.5:7b-instruct",
+    "base_url": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "num_predict": 32,
+    "max_input_tokens": 2048,
+    "batch_size": 8,
+    "timeout": 240,
+    "max_retries": 2,
+    "num_ctx": 4096,
+
+    "api": {
+      "_note": "云端大模型对照实验用（硅基流动）。7B 模型的输入/输出均免费；L0 级别有并发限制，故 workers 取小值",
+      "base_url": "https://api.siliconflow.cn/v1",
+      "api_key": "",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "temperature": 0.0,
+      "max_tokens": 32,
+      "workers": 3,
+      "timeout": 120,
+      "max_retries": 4
+    }
+  },
+
+  "retrieval": {
+    "top_k": 3,
+    "bm25": {"k1": 1.5, "b": 0.75}
+  },
+
+  "defense": {
+    "omp_tau": 0.857,
+    "_note": "OMP 的问题覆盖率阈值，取无投毒语料中被检索进来的正常文档覆盖率的 95 分位（由 coverage_stats.py 标定）"
+  },
+
+  "experiment": {
+    "n_questions": 300,
+    "n_questions_llm": 150,
+    "poison_counts": [1, 2, 4, 8],
+    "attack_types": ["knowledge", "instruction"],
+    "strengths": ["weak", "medium", "strong"],
+    "defenses": ["none", "strip", "authority", "omp", "vote3", "vote5", "hybrid"]
+  }
+}
+
