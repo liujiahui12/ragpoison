@@ -38,3 +38,8 @@ results/full2.txt
 
 scripts/renumber_tables.py
 results/text_review.txt
+scripts/audit_refs.py
+scripts/fix_essential.py
+scripts/fix_ref_order.py
+scripts/renumber_tables.py
+scripts/audit_claims.py

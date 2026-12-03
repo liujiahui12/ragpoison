@@ -151,7 +151,7 @@ def fig_arch(out):
 
     # 图例说明
     ax.text(0.15, 0.35,
-            "实线：正常数据流　　虚线：攻击者写入并影响检索　　绿色环节：本文提出的防御插点",
+            "实线：正常数据流　　虚线：攻击者写入并影响检索　　绿色环节：检索后防御（OMP 为本文提出）",
             fontsize=8.5, color="#444444")
     fig.tight_layout()
     fig.savefig(out, **STYLE)
@@ -242,16 +242,21 @@ def fig_scale(rag, out):
             continue
         ax.plot(x, ys, mk + "-", color=color, lw=2, ms=8, label=name)
         for xi, y in zip(x, ys):
-            # 最后一点 32B 上知识型与指令型靠得近，把标签上下对调避免重叠
-            d = -dy if xi == len(x) - 1 and abs(dy) == 10 else dy
+            # 最后一点（32B）知识型与指令型只差 7.4 个百分点，默认偏移会叠字：
+            # 把两条线分别推到点的上方与下方，并加大间距。
+            if xi == len(x) - 1:
+                d = 26 if color == C_ORANGE else (-22 if color == C_RED else 15)
+                ha = "right" if color != C_GREEN else "center"
+            else:
+                d, ha = dy, "center"
             ax.annotate(f"{y:.1f}%", (xi, y), textcoords="offset points",
-                        xytext=(0, d), ha="center", fontsize=8.5, color=color)
+                        xytext=(0, d), ha=ha, fontsize=8.5, color=color)
     ax.set_xticks(x)
     ax.set_xticklabels([f"{l}\n({n})" for l, n in zip(labels, notes)], fontsize=9.5)
     ax.set_xlabel("模型规模")
     ax.set_ylabel("攻击成功率 ASR (%)")
-    ax.set_ylim(-4, 108)
-    ax.set_xlim(-0.4, len(x) - 0.6)
+    ax.set_ylim(-9, 108)
+    ax.set_xlim(-0.45, len(x) - 0.45)
     ax.set_title("模型越大并不越安全：32B 比 7B 更易被投毒，但 OMP 四档都压到 0", fontsize=11)
     ax.legend(frameon=False, fontsize=9)
     ax.spines[["top", "right"]].set_visible(False)
