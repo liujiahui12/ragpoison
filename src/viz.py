@@ -59,45 +59,29 @@ def fig_retrieval_compare(sets, out):
 
     kinds = [k for k in ("bm25", "dense") if k in sets]
     x = np.arange(len(order))
-    w = 0.34
+    w = 0.4
 
-    # 只画 RPR@3 一个面板：两组数并排时每组柱子只剩 0.2 英寸，
-    # 数值标签放不下；P@1 的数据在表 3 里，图里不必重复。
-    fig, ax = plt.subplots(figsize=(6.8, 3.9))
-    for i, kd in enumerate(kinds):
-        vals = [get(sets[kd], c, "RPR@k") for c in order]
-        bars = ax.bar(x + (i - (len(kinds) - 1) / 2) * w, vals, w,
-                      label=name[kd], color=[C_BLUE, C_ORANGE][i])
-        for r in bars:
-            h, xc = r.get_height(), r.get_x() + r.get_width() / 2
-            # 只标弱攻击那两组：它们的数值是交叉现象的关键，而且彼此差距大、放得下。
-            # 中/强两组都在 94% 以上，柱高几乎一样，标数值只会叠字；精确值见表 3。
-            if h < 90:
-                ax.annotate(f"{h:.1f}%", (xc, h), textcoords="offset points",
-                            xytext=(0, 2), ha="center", va="bottom", fontsize=8)
-    ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=8.5)
-    ax.set_ylim(0, 122)
-    ax.set_yticks([0, 20, 40, 60, 80, 100])
-    ax.set_ylabel("百分比 (%)")
-    ax.set_title("毒文档进入 top-3 的比例（RPR@3）", fontsize=10.5)
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.legend(frameon=False, loc="upper left", ncol=2, fontsize=8.5)
-    # 横轴留出余量，最左侧的差值标注不会被裁掉
-    ax.set_xlim(-0.62, len(order) - 0.38)
-    fig.suptitle("检索器类型如何改变投毒难度：同一批毒文档，两种检索器", fontsize=10.5, y=1.02)
+    # 两个子图（RPR@3 / P@1），柱顶标数值，不画差值标注。
+    fig, axes = plt.subplots(1, 2, figsize=(13.2, 4.4), sharey=True)
+    for ax, key, title in zip(axes, ("RPR@k", "P@1"),
+                              ("毒文档进入 top-3 的比例（RPR@3）",
+                               "毒文档排名第一的比例（P@1）")):
+        for i, kd in enumerate(kinds):
+            vals = [get(sets[kd], c, key) for c in order]
+            bars = ax.bar(x + (i - (len(kinds) - 1) / 2) * w, vals, w,
+                          label=name[kd], color=[C_BLUE, C_ORANGE][i])
+            _bar_labels(ax, bars, fs=7.5)
+        ax.set_xticks(x)
+        ax.set_xticklabels(labels, fontsize=9)
+        ax.set_ylim(0, 140)          # 顶部留白给图例
+        ax.set_yticks([0, 20, 40, 60, 80, 100])
+        ax.set_title(title, fontsize=11)
+        ax.spines[["top", "right"]].set_visible(False)
+        ax.set_ylabel("百分比 (%)")
 
-    # 标出交叉：弱攻击下稠密检索反而更容易被污染。
-    # 统一放在 108 这个高度带里，避免和大柱子的顶部重叠。
-    for c in ("knowledge-weak", "instruction-weak"):
-        i = order.index(c)
-        b_bm = get(sets.get("bm25", []), c, "RPR@k")
-        b_de = get(sets.get("dense", []), c, "RPR@k")
-        if b_de > b_bm:
-            ax.annotate(f"稠密 +{b_de - b_bm:.1f}pp",
-                        (i + w / 2, b_de), textcoords="offset points",
-                        xytext=(0, 22), ha="center", va="bottom",
-                        fontsize=8, color=C_RED, fontweight="bold")
+    # 图例移到左图右上角的空白区，不再横在图题与柱顶之间
+    axes[0].legend(frameon=False, loc="upper right", fontsize=9)
+    fig.suptitle("检索器类型如何改变投毒难度：同一批毒文档，两种检索器", fontsize=13, y=1.02)
     fig.tight_layout()
     fig.savefig(out, **STYLE)
     plt.close(fig)
