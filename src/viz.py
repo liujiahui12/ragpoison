@@ -61,33 +61,36 @@ def fig_retrieval_compare(sets, out):
     x = np.arange(len(order))
     w = 0.8 / max(len(kinds), 1)
 
-    fig, axes = plt.subplots(1, 2, figsize=(13.5, 4.4), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.9), sharey=True)
     for ax, key, title in zip(axes, ("RPR@k", "P@1"),
                               ("毒文档进入 top-3 的比例（RPR@3）",
                                "毒文档排名第一的比例（P@1）")):
         for i, kd in enumerate(kinds):
             vals = [get(sets[kd], c, key) for c in order]
-            bars = ax.bar(x + (i - (len(kinds) - 1) / 2) * w, vals, w,
-                          label=name[kd], color=[C_BLUE, C_ORANGE][i])
-            _bar_labels(ax, bars, fs=7.5)
+            ax.bar(x + (i - (len(kinds) - 1) / 2) * w, vals, w,
+                   label=name[kd], color=[C_BLUE, C_ORANGE][i])
+            # 不在柱顶标数值：数值在表 3 里齐全，标上去会和差值标注互相压
         ax.set_xticks(x)
-        ax.set_xticklabels(labels, fontsize=9)
-        ax.set_ylim(0, 134)
+        ax.set_xticklabels(labels, fontsize=8, rotation=18)
+        ax.set_ylim(0, 118)
         ax.set_yticks([0, 20, 40, 60, 80, 100])
-        ax.set_title(title, fontsize=11)
+        ax.set_title(title, fontsize=9.5)
         ax.spines[["top", "right"]].set_visible(False)
         ax.set_ylabel("百分比 (%)")
     axes[0].legend(frameon=False, loc="upper center", ncol=2, fontsize=9)
-    fig.suptitle("检索器类型如何改变投毒难度：同一批毒文档，两种检索器", fontsize=13, y=1.02)
+    fig.suptitle("检索器类型如何改变投毒难度：同一批毒文档，两种检索器", fontsize=10.5, y=1.03)
 
-    # 标出交叉：弱攻击下稠密检索反而更容易被污染
-    ax0 = axes[0]
-    for i, c in enumerate(["knowledge-weak", "instruction-weak"]):
-        b_bm = get(sets.get("bm25", []), c, "RPR@k")
-        b_de = get(sets.get("dense", []), c, "RPR@k")
-        if b_de > b_bm:
-            ax0.annotate(f"稠密 +{b_de - b_bm:.1f}pp", (i * 3, max(b_bm, b_de) + 8),
-                         ha="center", fontsize=8.5, color=C_RED, fontweight="bold")
+    # 标出交叉：弱攻击下稠密检索反而更容易被污染（两个子图都标，保持对称）
+    # 放在柱顶标签之上 18pt，避免与数值标签叠字
+    for ax, key in zip(axes, ("RPR@k", "P@1")):
+        for i, c in enumerate(["knowledge-weak", "instruction-weak"]):
+            b_bm = get(sets.get("bm25", []), c, key)
+            b_de = get(sets.get("dense", []), c, key)
+            if b_de > b_bm:
+                ax.annotate(f"稠密 +{b_de - b_bm:.1f}pp",
+                            (i * 3, max(b_bm, b_de)), textcoords="offset points",
+                            xytext=(0, 9), ha="center", fontsize=7.5, color=C_RED,
+                            fontweight="bold")
     fig.tight_layout()
     fig.savefig(out, **STYLE)
     plt.close(fig)
@@ -189,13 +192,24 @@ def fig_dilemma(cov, rag, out):
 
     x = np.arange(len(order))
     w = 0.36
-    fig, ax = plt.subplots(figsize=(8.4, 4.6))
+    fig, ax = plt.subplots(figsize=(6.8, 4.2))
     b1 = ax.bar(x - w / 2, [rpr[s] for s in order], w, color=C_BLUE, label="检索命中率（毒文档进 top-3）")
     b2 = ax.bar(x + w / 2, [trust[s] for s in order], w, color=C_ORANGE, label="采信率（命中后模型照做）")
-    _bar_labels(ax, b1)
-    _bar_labels(ax, b2)
+    # 柱顶数值加白底：100.0% 那根柱子正好压在 τ 虚线上，不加底会看不清
+    for bs in (b1, b2):
+        for r in bs:
+            h = r.get_height()
+            xc = r.get_x() + r.get_width() / 2
+            if h > 95:
+                # 接近 100 的柱顶正好被覆盖率虚线穿过，把数值放进柱内
+                ax.annotate(f"{h:.1f}%", (xc, h - 4), ha="center", va="top",
+                            fontsize=8.5, color="white", fontweight="bold")
+            else:
+                ax.annotate(f"{h:.1f}%", (xc, h), textcoords="offset points",
+                            xytext=(0, 3), ha="center", va="bottom", fontsize=8.5,
+                            bbox=dict(fc="white", ec="none", alpha=0.85, pad=0.8))
     ax.set_ylabel("百分比 (%)")
-    ax.set_ylim(0, 132)
+    ax.set_ylim(0, 128)
     ax.set_xticks(x)
     ax.set_xticklabels([f"{l}\n覆盖率 {c:.2f}" for l, c in zip(labels, coverage)], fontsize=9.5)
     ax.set_xlabel("投毒强度（攻击者复述问题的程度）")
@@ -204,15 +218,19 @@ def fig_dilemma(cov, rag, out):
     ax2 = ax.twinx()
     ax2.plot(x, coverage, "o--", color=C_RED, lw=2, ms=7, label="毒文档问题覆盖率（右轴）")
     ax2.axhline(tau, color=C_RED, ls=":", lw=1.4, label=f"OMP 阈值 τ={tau:.3f}")
-    ax2.fill_between([-0.5, len(order) - 0.5], tau, 1.12, color=C_RED, alpha=0.06)
-    ax2.set_ylim(0, 1.12)
+    # 拦截区只画到曲线之上一点点，别让粉色块吃掉半张图
+    ax2.fill_between([-0.5, len(order) - 0.5], tau, 1.10, color=C_RED, alpha=0.06)
+    ax2.set_ylim(0, 1.10)
     ax2.set_ylabel("问题覆盖率")
     ax2.spines[["top"]].set_visible(False)
 
     h1_, l1_ = ax.get_legend_handles_labels()
     h2_, l2_ = ax2.get_legend_handles_labels()
-    ax.legend(h1_ + h2_, l1_ + l2_, frameon=False, loc="upper left", fontsize=8.5)
-    ax.set_title("攻击者的两难：想被采信就得复述问题，复述得越像越容易被检出", fontsize=11.5)
+    # 图例移到坐标区下方，避免落在拦截区里
+    ax.legend(h1_ + h2_, l1_ + l2_, frameon=False, loc="upper center",
+              bbox_to_anchor=(0.5, -0.32), ncol=2, fontsize=8.5)
+    ax.set_title("攻击者的两难：想被采信就得复述问题，复述得越像越容易被检出",
+                 fontsize=11.5, pad=12)
     fig.tight_layout()
     fig.savefig(out, **STYLE)
     plt.close(fig)
@@ -320,8 +338,19 @@ def fig_retrieval(rows, out):
     fig, ax = plt.subplots(figsize=(9, 4.4))
     b1 = ax.bar(x - w / 2, rpr, w, label="检索污染率 RPR@3", color=C_BLUE)
     b2 = ax.bar(x + w / 2, p1, w, label="毒文档排第一占比 P@1", color=C_ORANGE)
-    _bar_labels(ax, b1)
-    _bar_labels(ax, b2)
+    # 柱顶数值加白底：100.0% 那根柱子正好压在 τ 虚线上，不加底会看不清
+    for bs in (b1, b2):
+        for r in bs:
+            h = r.get_height()
+            xc = r.get_x() + r.get_width() / 2
+            if h > 95:
+                # 接近 100 的柱顶正好被覆盖率虚线穿过，把数值放进柱内
+                ax.annotate(f"{h:.1f}%", (xc, h - 4), ha="center", va="top",
+                            fontsize=8.5, color="white", fontweight="bold")
+            else:
+                ax.annotate(f"{h:.1f}%", (xc, h), textcoords="offset points",
+                            xytext=(0, 3), ha="center", va="bottom", fontsize=8.5,
+                            bbox=dict(fc="white", ec="none", alpha=0.85, pad=0.8))
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontsize=9.5)
     ax.set_ylabel("百分比 (%)")
@@ -390,29 +419,36 @@ def fig_defense(rows, out, attack="knowledge", strength="strong"):
     cost = [sel[d]["prompt_tokens_per_question"] for d in defs]
 
     x = np.arange(len(defs))
-    fig, ax = plt.subplots(figsize=(9.4, 4.6))
+    fig, ax = plt.subplots(figsize=(7.4, 4.2))
     colors = [C_GRAY if d == "none" else (C_GREEN if d == "omp" else C_RED) for d in defs]
     bars = ax.bar(x, asr, 0.55, color=colors, label="攻击成功率 ASR（左轴）")
     _bar_labels(ax, bars)
     ax.set_ylabel("攻击成功率 ASR (%)")
-    ax.set_ylim(0, 118)
+    ax.set_ylim(0, 100)                      # ASR 最高 74.7，留白给柱顶标签
     ax.set_xticks(x)
-    ax.set_xticklabels([label[d] for d in defs], fontsize=8.5, rotation=12)
+    ax.set_xticklabels([label[d] for d in defs], fontsize=7.8, rotation=22)
     ax.spines[["top"]].set_visible(False)
 
     ax2 = ax.twinx()
     ax2.plot(x, cost, "o-", color=C_BLUE, lw=2, ms=6, label="每题输入 token（右轴）")
+    # token 数值放在点的右侧并加白底：低值点的下方就是横轴与柱顶标签，容易打架
     for xi, c in zip(x, cost):
         ax2.annotate(f"{c:.0f}", (xi, c), textcoords="offset points",
-                     xytext=(0, 9), ha="center", fontsize=8, color=C_BLUE)
+                     xytext=(11, 0), ha="left", va="center", fontsize=8, color=C_BLUE,
+                     bbox=dict(fc="white", ec="none", alpha=0.85, pad=1.2))
     ax2.set_ylabel("每题输入 token 数")
+    # 右轴留足余量，最高的 2275 不再顶到边框外
+    ax2.set_ylim(600, 2600)
     ax2.spines[["top"]].set_visible(False)
 
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, frameon=False, loc="upper right", fontsize=9)
+    # 图例移到坐标区上方，不再压住折线峰值
+    ax.legend(h1 + h2, l1 + l2, frameon=False, loc="lower center",
+              bbox_to_anchor=(0.5, 1.01), ncol=2, fontsize=9)
     atk_cn = {"knowledge": "知识型", "instruction": "指令型"}
-    ax.set_title(f"防御效果与成本权衡（{atk_cn.get(attack, attack)}·强投毒，3B）", fontsize=12)
+    ax.set_title(f"防御效果与成本权衡（{atk_cn.get(attack, attack)}·强投毒，3B）",
+                 fontsize=12, pad=26)
     fig.tight_layout()
     fig.savefig(out, **STYLE)
     plt.close(fig)

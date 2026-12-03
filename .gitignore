@@ -47,3 +47,4 @@ data/law_raw/
 scripts/update_case_section.py
 scripts/show_demo.py
 scripts/fix_ref_order.py
+scripts/fix_appendix.py
