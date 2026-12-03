@@ -36,3 +36,5 @@ results/report_target.txt
 results/fulltext.txt
 results/full2.txt
 
+scripts/renumber_tables.py
+results/text_review.txt
