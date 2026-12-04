@@ -48,3 +48,14 @@ scripts/update_case_section.py
 scripts/show_demo.py
 scripts/fix_ref_order.py
 scripts/fix_appendix.py
+scripts/patch_report1.py
+scripts/patch_report1_b.py
+patch_report1.py
+patch_report1_b.py
+patch_report1_c.py
+rebuild_toc.py
+converge_toc.py
+fix_toc_pages.py
+fix_toc_missing.py
+fix_toc_missing2.py
+results/toc_pages_report1.json

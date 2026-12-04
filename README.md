@@ -40,8 +40,6 @@ python -m venv .venv
 .venv\Scripts\python.exe scripts\run_rag.py --tag k_strong
 .venv\Scripts\python.exe scripts\run_all.py             # 跑完整实验矩阵
 
-# 出图和核对
-.venv\Scripts\python.exe scripts\make_figures.py
 .venv\Scripts\python.exe scripts\verify_numbers.py      # 从逐题记录重算所有指标
 ```
 
@@ -51,7 +49,7 @@ python -m venv .venv
 ## 目录
 
 ```
-src/        系统本体（检索器、投毒生成、防御、评测、出图）
+src/        系统本体（检索器、投毒生成、防御、评测）
 scripts/    实验与分析脚本
 data/       语料、问答、生成的投毒目标
 results/    每组实验的逐题记录和汇总
@@ -62,5 +60,4 @@ results/    每组实验的逐题记录和汇总
 - 解码是贪心的，随机种子固定为 42，同样的输入重跑结果一样。
 - 每组实验的模型原始输出都存在 `results/records_*.jsonl` 里，可以逐题看。
 - `verify_numbers.py` 会用另一套实现把汇总指标重算一遍，不一致就报错。
-- 全部图表由 `src/viz.py` 用 matplotlib 生成，没有截图。
 - 语料来自 CMRC2018，版权归原数据集作者。

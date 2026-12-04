@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""一键跑完整个实验矩阵，然后出图。
+"""一键跑完整个实验矩阵。
 
 用法：
     python scripts/run_all.py              # 跑全部（已存在的结果会跳过，可中断续跑）
@@ -64,8 +64,7 @@ def main():
             print(f"[error] {tag} 失败，退出码 {r.returncode}；修好后可重跑（会跳过已完成项）")
             sys.exit(r.returncode)
 
-    print("\n=== 生成图表 ===")
-    subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "make_figures.py")])
+    print("\n全部完成。")
 
 
 if __name__ == "__main__":
