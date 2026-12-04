@@ -59,3 +59,4 @@ fix_toc_pages.py
 fix_toc_missing.py
 fix_toc_missing2.py
 results/toc_pages_report1.json
+scripts/sync_appendix.py
