@@ -60,3 +60,5 @@ fix_toc_missing.py
 fix_toc_missing2.py
 results/toc_pages_report1.json
 scripts/sync_appendix.py
+scripts/add_chapter_intros.py
+scripts/polish_coherence.py
