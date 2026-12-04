@@ -1,4 +1,4 @@
-{
+﻿{
   "project": "RAGPoison",
   "version": "1.0",
   "seed": 42,
@@ -6,7 +6,6 @@
   "paths": {
     "data_dir": "data",
     "results_dir": "results",
-    "figures_dir": "results/figures",
     "logs_dir": "results/logs"
   },
 
