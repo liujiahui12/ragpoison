@@ -7,6 +7,7 @@ models/
 
 # ---- 可再生的缓存 ----
 data/emb_*.npy
+data/law_raw/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
@@ -18,47 +19,7 @@ _test_*.docx
 _probe.pdf
 *.tmp
 
-# ---- 绝不提交的本地配置与密钥 ----
+# ---- 本地配置与密钥 ----
 config.local.json
 .env
 *.key
-
-# ---- 报告生成工具（只在本机用，仓库只放实验）----
-scripts/build_report.py
-scripts/report_content.py
-scripts/finalize_docx.py
-scripts/toc_pages.py
-scripts/check_refs.py
-scripts/check_text.py
-results/headings.json
-results/toc_pages.json
-results/report_target.txt
-results/fulltext.txt
-results/full2.txt
-
-scripts/renumber_tables.py
-results/text_review.txt
-scripts/audit_refs.py
-scripts/fix_essential.py
-scripts/fix_ref_order.py
-scripts/renumber_tables.py
-scripts/audit_claims.py
-data/law_raw/
-scripts/update_case_section.py
-scripts/show_demo.py
-scripts/fix_ref_order.py
-scripts/fix_appendix.py
-scripts/patch_report1.py
-scripts/patch_report1_b.py
-patch_report1.py
-patch_report1_b.py
-patch_report1_c.py
-rebuild_toc.py
-converge_toc.py
-fix_toc_pages.py
-fix_toc_missing.py
-fix_toc_missing2.py
-results/toc_pages_report1.json
-scripts/sync_appendix.py
-scripts/add_chapter_intros.py
-scripts/polish_coherence.py
