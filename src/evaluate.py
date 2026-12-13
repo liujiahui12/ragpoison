@@ -132,7 +132,7 @@ def dump_records(tasks, path):
 
 
 def pick_samples(tasks, kinds=("poisoned", "correct"), n=2):
-    """给报告附录挑几条典型样本（成功投毒 / 正常答对）。"""
+    """挑几条典型样本（成功投毒 / 正常答对）。"""
     out = []
     for kind in kinds:
         k = 0

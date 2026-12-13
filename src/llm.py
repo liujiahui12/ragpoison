@@ -33,7 +33,7 @@ class TransformersClient:
         self.max_input = c.get("max_input_tokens", 2048)
         self.batch_size = c.get("batch_size", 8)
         # 是否按长度排序后再分批。做成开关，是为了能做受控 A/B 对比——
-        # 只有同一个配置、只切换这一个变量跑出来的差值，才能写进报告。
+        # 只有同一个配置、只切换这一个变量跑出来的差值，才能写进结论。
         self.sort_batches = c.get("sort_batches", True)
         self._tok = None
         self._model = None
