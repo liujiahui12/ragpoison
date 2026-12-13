@@ -25,26 +25,51 @@
 | 但攻击者知道 OMP 后 | 防御被绕过，不过攻击效果从 74.7% 掉到 44.7% |
 | 更大的模型更安全吗 | 不是。32B 比 7B 更容易被带偏 |
 
-## 怎么跑
+## 环境
+
+- Python 3.10+；显卡非必需（CPU 也能跑，只是慢）
+- 依赖见 `requirements.txt`；`torch` 建议装 CUDA 版
+- 本机实测环境：RTX 4060 Laptop 8 GB / i7-14650HX / 16 GB
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe scripts\download_models.py     # 下模型，约 7 GB
-
-# 不需要大模型的部分，几分钟
-.venv\Scripts\python.exe scripts\step1_check_retrieval.py
-.venv\Scripts\python.exe scripts\step2_retrieval_attack.py
-
-# 需要大模型的部分
-.venv\Scripts\python.exe scripts\run_rag.py --tag k_strong
-.venv\Scripts\python.exe scripts\run_all.py             # 跑完整实验矩阵
-
-.venv\Scripts\python.exe scripts\verify_numbers.py      # 从逐题记录重算所有指标
 ```
 
-没有显卡也能跑，把 `config.json` 里的 `llm.backend` 改成 `api`，用云端的 OpenAI 兼容接口。
-密钥通过环境变量 `SILICONFLOW_API_KEY` 传，不写进配置文件。
+## 快速验证（不需要大模型，约 1 分钟）
+
+```powershell
+.venv\Scripts\python.exe scripts\step1_check_retrieval.py   # 目测一条检索结果
+.venv\Scripts\python.exe scripts\verify_numbers.py          # 独立重算全部指标
+```
+
+`verify_numbers.py` 正常应输出：
+
+```
+[PASS] 所有汇总指标均可由逐题记录复现
+```
+
+它不复用 `src/` 的评测代码，而是从 `results/records_*.jsonl` 里的原始预测文本
+重新判定每道题的对错，再和 `results/rag_*.json` 的汇总值逐项对账。
+任何一项对不上都会以非零退出码结束。
+
+## 全量复现
+
+```powershell
+.venv\Scripts\python.exe scripts\download_models.py   # 约 7 GB
+.venv\Scripts\python.exe scripts\run_all.py           # 18 组基础矩阵，3B 本地约 1.5–2 小时
+.venv\Scripts\python.exe scripts\verify_numbers.py    # 应输出 PASS
+```
+
+- `run_all.py` 已存在的结果会跳过，中断后可直接续跑；`--force` 全部重跑，`--list` 只看清单。
+- 跨模型那一组（1.5B / 7B / 32B）不在 `run_all.py` 的 18 组里，需要单独跑
+  `run_rag.py --model ...`，产物是 `results/rag_x15_*.json` 等。
+- 检索层单独重跑：`step2_retrieval_attack.py`（BM25，十几秒）与
+  `step2_retrieval_attack.py --retriever dense`（需要向量模型，首次会下载）。
+
+没有显卡也能跑：把 `config.json` 里的 `llm.backend` 改成 `api`，用 OpenAI 兼容接口。
+密钥通过环境变量传（如 `SILICONFLOW_API_KEY`），不写进配置文件；也可以加 `--mock`
+用一个假模型把整条流水线跑通，用来确认代码没坏。
 
 ## 目录
 
@@ -54,6 +79,16 @@ scripts/    实验与分析脚本
 data/       语料、问答、生成的投毒目标
 results/    每组实验的逐题记录和汇总
 ```
+
+## 数据说明
+
+- `data/docs.jsonl`：848 篇文档（CMRC2018 段落）。
+- `data/qa.jsonl`：285 条问答，每条带攻击目标（`target_answer` / `target_class` / `target_source`）。
+- `data/law_docs.jsonl`：第 6 章案例用的 4 部法规、48 条条文。
+- 生成层实验（`run_rag.py`）从这个问答集里取 150 题。
+- 检索层实验（`results/retrieval_attack_*.json`）是在**更早的 300 题采样**上跑的，
+  那时攻击目标还没做最后筛选；因此单独重跑 `step2_retrieval_attack.py` 会得到
+  与仓库里存的文件略有差异的数字（弱攻击那两档差 1–4 个百分点），结论不变。
 
 ## 说明
 
