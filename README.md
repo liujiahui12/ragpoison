@@ -4,6 +4,8 @@
 
 题目：面向 RAG 知识库的数据投毒攻击与防御原型系统。
 
+> 作者：刘嘉慧（[@liujiahui12](https://github.com/liujiahui12)）
+
 > 仓库只放实验代码和数据。
 
 ## 做了什么
